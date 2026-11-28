@@ -80,9 +80,10 @@
   stage.addEventListener('pointerdown',function(e){if(e.button!==0||e.target.closest('button'))return;drag={x:e.clientX,p:pos,t:performance.now(),lx:e.clientX,lt:performance.now(),v:0};moved=false;stage.setPointerCapture(e.pointerId);stage.classList.add('drag')});
   stage.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>6)moved=true;var now=performance.now(),unit=W*(innerWidth<700?.5:.72);
     var np=drag.p-dx/unit;vel=np-pos;pos=np;drag.v=-(e.clientX-drag.lx)/unit/Math.max(now-drag.lt,1)*16;drag.lx=e.clientX;drag.lt=now});
-  function up(){if(!drag)return;target=Math.round(pos+drag.v*6);vel=drag.v;drag=null;stage.classList.remove('drag');t0=performance.now()}
+  function up(e){if(!drag)return;var wasMoved=moved;drag.v=wasMoved?drag.v:0;target=Math.round(pos+drag.v*6);vel=drag.v;drag=null;stage.classList.remove('drag');t0=performance.now();
+    if(!wasMoved&&e&&e.type==='pointerup'){var hit=document.elementFromPoint(e.clientX,e.clientY),it=hit&&hit.closest('.hcf-item');if(it){var i=els.indexOf(it),d=wrap(i-pos);if(Math.abs(d)<.5)location.href=P[i].href;else target=Math.round(pos+d)}}}
   stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
-  els.forEach(function(e,i){e.addEventListener('click',function(ev){ev.preventDefault();if(moved)return;var d=wrap(i-pos);if(Math.abs(d)<.5){location.href=P[i].href}else{target=Math.round(pos+d);t0=performance.now()}})});
+  track.addEventListener('click',function(ev){ev.preventDefault()});
   stage.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();clearTimeout(stage._w);stage._wa=(stage._wa||0)+e.deltaX;if(Math.abs(stage._wa)>60){go(stage._wa>0?1:-1);stage._wa=0}stage._w=setTimeout(function(){stage._wa=0},160)}},{passive:false});
   root.addEventListener('pointerenter',function(){hover=true});root.addEventListener('pointerleave',function(){hover=false;t0=performance.now()});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(root);
