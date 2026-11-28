@@ -1,7 +1,7 @@
 /* Coverflow hero (home only) */
 :root{--bg:#FFFFFF;--hcf-ai:#FF4417}
 body{background:#FFFFFF}
-.hcf{position:relative;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(64px + clamp(1rem,3vh,2.2rem)) 0 clamp(1.2rem,3.5vh,2.6rem);overflow:hidden;background:#FFFFFF}
+.hcf{position:relative;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:calc(64px + clamp(1rem,3vh,2.2rem)) 0 clamp(1.2rem,3.5vh,2.6rem);overflow:hidden;background:#FFFFFF}
 .hcf-head{text-align:center;padding:0 16px;flex:none}
 .hcf-title{margin:0;font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:500;font-size:clamp(2.6rem,5.2vw,5rem);line-height:.95;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
 .hcf-title em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
@@ -10,8 +10,12 @@ body{background:#FFFFFF}
 .hcf-avail i{width:7px;height:7px;border-radius:50%;background:#1F9D55;animation:hcfp 2.4s infinite}
 @keyframes hcfp{0%{box-shadow:0 0 0 0 rgba(31,157,85,.5)}70%,100%{box-shadow:0 0 0 7px rgba(31,157,85,0)}}
 
+/* header blends with the hero until you scroll past it */
+.nav{transition:background-color .35s ease,border-color .35s ease}
+html.hcf-top .nav{background:#FFFFFF;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+
 /* stage */
-.hcf-stage{--w:min(350px,25vw,34vh);position:relative;flex:1 0 auto;min-height:calc(var(--w)*1.44);margin-top:clamp(.6rem,2vh,1.6rem);perspective:1600px;perspective-origin:50% 35%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.hcf-stage{--w:min(350px,25vw,34vh);position:relative;flex:none;height:calc(var(--w)*1.44);margin-top:clamp(.6rem,2vh,1.6rem);perspective:1600px;perspective-origin:50% 35%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
 .hcf-stage.drag{cursor:grabbing}
 .hcf-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
 .hcf-track{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}

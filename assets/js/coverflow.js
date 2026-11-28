@@ -95,6 +95,8 @@
   if(!reduce)setInterval(function(){if(!hover&&!drag&&vis&&!document.hidden&&performance.now()-t0>4200)go(1)},500);
   function lock(){var box=root.querySelector('.hcf-info');if(!box._fill)return;box.style.minHeight='';box.classList.add('measure');var mx=0;
     for(var j=0;j<n;j++){box._fill(j);mx=Math.max(mx,box.offsetHeight)}box._fill(last);box.classList.remove('measure');box.style.minHeight=mx+'px'}
+  var de=document.documentElement;function navTop(){de.classList.toggle('hcf-top',root.getBoundingClientRect().bottom>90)}
+  addEventListener('scroll',navTop,{passive:true});navTop();
   var rt;addEventListener('resize',function(){size();clearTimeout(rt);rt=setTimeout(lock,150)});size();render();lock();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lock);requestAnimationFrame(tick);
 })();
